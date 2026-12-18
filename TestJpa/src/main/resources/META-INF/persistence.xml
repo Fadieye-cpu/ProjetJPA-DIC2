@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+    <persistence-unit name="TestJpaPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <!-- Schéma client -->
+        <class>sn.ept.dic2.client.Country</class>
+        <class>sn.ept.dic2.client.City</class>
+        <class>sn.ept.dic2.client.Address</class>
+        <class>sn.ept.dic2.client.Customer</class>
+
+        <!-- Schéma boutique -->
+        <class>sn.ept.dic2.boutique.Store</class>
+        <class>sn.ept.dic2.boutique.Staff</class>
+        <class>sn.ept.dic2.boutique.Rental</class>
+        <class>sn.ept.dic2.boutique.Payment</class>
+
+        <!-- Schéma stock -->
+        <class>sn.ept.dic2.stock.Film</class>
+        <class>sn.ept.dic2.stock.Actor</class>
+        <class>sn.ept.dic2.stock.Category</class>
+        <class>sn.ept.dic2.stock.Language</class>
+        <class>sn.ept.dic2.stock.FilmActor</class>
+        <class>sn.ept.dic2.stock.FilmCategory</class>
+        <class>sn.ept.dic2.stock.FilmText</class>
+        <class>sn.ept.dic2.stock.Inventory</class>
+        <class>sn.ept.dic2.stock.RatingConverter</class>
+
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <!-- Connexion JDBC : la base par défaut est "stock", les autres tables
+                 sont qualifiées par @Table(catalog = "client" / "boutique") -->
+            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/stock"/>
+            <property name="jakarta.persistence.jdbc.user" value="root"/>
+            <property name="jakarta.persistence.jdbc.password" value="MOT_DE_PASSE"/>
+
+            <!-- AUCUNE génération de schéma : la base existe déjà et ne doit pas être modifiée -->
+            <property name="jakarta.persistence.schema-generation.database.action" value="none"/>
+            <property name="hibernate.hbm2ddl.auto" value="none"/>
+
+            <!-- Mettre à true pour voir les requêtes SQL générées -->
+            <property name="hibernate.show_sql" value="false"/>
+            <property name="hibernate.format_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>
